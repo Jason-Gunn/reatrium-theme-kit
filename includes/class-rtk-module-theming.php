@@ -114,6 +114,10 @@ class RTK_Module_Theming extends ReAtrium_Abstract_Module {
 			return;
 		}
 		echo "<style id=\"reatrium-tk-admin-css\">\n" . RTK_Palette_Engine::build_admin_css( $settings ) . "\n</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+
+		if ( ! empty( $settings['allow_user_toggle'] ) ) {
+			echo '<script>(function(){try{var t=localStorage.getItem("reatrium_theme_mode");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-ra-theme",t);}}catch(e){}})();</script>' . "\n";
+		}
 	}
 
 	public function maybe_render_login_css(): void {
